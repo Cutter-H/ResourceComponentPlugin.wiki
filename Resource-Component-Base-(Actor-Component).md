@@ -1,12 +1,11 @@
-# Resource Component Base (Actor Component)
+Resource Component Base (child of Actor Component)
 
 #include "Components/ResourceComponentBase.h"
 
 ---
 
 
-**Dispatchers**
-
+# Dispatchers
 
 
 * OnCurrentAmountChange(**Float** NewValue)
@@ -28,8 +27,7 @@
 
 ---
 
-
-**Variables**
+# Variables
 * Resource Name **Name** 
     * The name used to identify this resource.
 * Max Amount **Float**
@@ -47,8 +45,7 @@
 
 ---
 
-
-**Functions**
+# Functions
 * AddResource (**Float** AddAmount)
     * Increases the resource by a certain amount.
 * DrainResource (**Float** DrainAmount)
@@ -83,7 +80,7 @@
 ---
 
 
-**Notes**
+# Notes
 * Setting any of the Regen variables to an invalid amount, for example: RegenAmount, Rate, or Delay being negative will disable regeneration.
 * Many variables have Get and Set functions that can be overridden. This is to allow for modifications to the resource, such as an increase upon leveling where you may override GetMaxAmount() as MaxAmount * Level. 
 * Dispatchers are called on all instances, but may be called prior to replication. Related functions have a float that provides the soon-to-be replicated value. It is highly recommended to use this output instead of GetCurrentAmount.
